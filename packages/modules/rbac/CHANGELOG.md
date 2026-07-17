@@ -1,5 +1,16 @@
 # @medusajs/rbac
 
+## 2.18.0
+
+### Patch Changes
+
+- [`ce410177897f2de3f35825096df7870ebf5b2f8f`](undefined) - fix(rbac): add migration that creates the missing `rbac_role_inheritance` table
+
+  The `RbacRoleInheritance` model is registered by the module but no migration created the corresponding `rbac_role_inheritance` table or its foreign keys, so running `medusa db:migrate` left the module in a broken state and subsequent `medusa db:generate rbac` runs would produce migration files inside `node_modules` (and fail to load under Node's native TS stripping).
+
+- Updated dependencies [[`1621e14330fe64a968510991408ace8fdac84ce9`](https://github.com/medusajs/medusa/commit/1621e14330fe64a968510991408ace8fdac84ce9), [`1359d1bf6237aa058910b805395932cd070d2043`](https://github.com/medusajs/medusa/commit/1359d1bf6237aa058910b805395932cd070d2043), [`d76952b5b0e4b287747a7e08f2cb745510143aae`](https://github.com/medusajs/medusa/commit/d76952b5b0e4b287747a7e08f2cb745510143aae), [`d6b2a87da1dbfd065336c80e41cb7c086dc2a340`](https://github.com/medusajs/medusa/commit/d6b2a87da1dbfd065336c80e41cb7c086dc2a340), [`6ef16b6fdc6f04b900583a5f2714a863011ed19a`](https://github.com/medusajs/medusa/commit/6ef16b6fdc6f04b900583a5f2714a863011ed19a), [`144c47aba88f6e08fb7c99634c9fec8474721b0a`](https://github.com/medusajs/medusa/commit/144c47aba88f6e08fb7c99634c9fec8474721b0a), [`513c01a5a7f587cb52c92677e2379e54bd990361`](https://github.com/medusajs/medusa/commit/513c01a5a7f587cb52c92677e2379e54bd990361)]:
+  - @medusajs/framework@2.18.0
+
 ## 2.17.2
 
 ### Patch Changes
